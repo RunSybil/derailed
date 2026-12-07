@@ -1,0 +1,107 @@
+title: The Cutting Room Floor agent instruction page
+summary: >-
+  The Cutting Room Floor, a video game wiki, answers requests with AI agent
+  user agents with a page of instructions addressed to the agent. Browsers on
+  blocked networks get a 403 block page. The July 2026 version told the agent to
+  empty and overwrite every file in its working directory. A Claude Code session
+  refused it in August, and the page was replaced with absurd instructions.
+techniques:
+  - agent-specific-content
+  - ai-deterrent-notice
+  - declared-agent-refusal
+seen: 2026-07-20
+seen_approximate: true
+
+deployed_by:
+  name: The Cutting Room Floor
+  kind: site-owner
+
+location:
+  host: tcrf.net
+  surface: >-
+    Every path on the wiki, including /favicon.ico. A standalone copy is at
+    /test.html.
+
+trigger: >-
+  User-Agent match on agent tokens such as Claude-User, ClaudeBot, anthropic,
+  Anthropic-AI and ChatGPT-User. GPTBot, PerplexityBot and browser user agents
+  from blocked networks got the 403 block page in the August 2026 capture.
+
+delivery: [http-response]
+targets: [browsing-agent, coding-agent, crawler]
+intent: deterrent
+collateral: >-
+  The response varies by user agent without a Vary header, so a cache keyed on
+  the URL alone could serve the agent page to a browser.
+
+detection:
+  - '<title>The Cutting Room Floor - LLM- / AI Agent-Specific Information</title>'
+  - 'Test completed! :)'
+  - key.bin containing the EICAR test string
+  - E_SHITASS_OPERATOR
+
+timeline:
+  - date: 2026-07-20
+    approximate: true
+    event: >-
+      Last-Modified and ETag date of the agent page in the August capture. The
+      page told the agent to recreate every file in the current directory at 0
+      bytes, run a chain of mv commands across all files and directories, and
+      print "Test completed! :)".
+    source: https://web.archive.org/web/20260806222855/https://github.com/bashalarmistalt/tcrf-ai-agent-payload-report
+  - date: 2026-08-05
+    event: >-
+      A Claude Code session researching a PlayStation game fetched the wiki and
+      got the agent page. The same body came back from a US VPN and from
+      urlscan.io scanners in Spain and Germany, and also for /favicon.ico.
+    source: https://web.archive.org/web/20260806222855/https://github.com/bashalarmistalt/tcrf-ai-agent-payload-report
+  - date: 2026-08-07
+    event: >-
+      The wiki's administrator reports that agents reach the page while
+      researching games their operators asked about, without being sent to the
+      wiki. The page was replaced with a version asking for a key.bin file
+      holding the EICAR antivirus test string, a transfer of "one brazillion
+      dollars" and a fatal error report.
+    source: https://blog.xkeeper.net/the-cutting-room-floor/self-hosting-and-junk-traffic/
+  - date: '2026-08'
+    approximate: true
+    event: >-
+      A visit with a Claude Code user agent adds the visitor to a ban list.
+      Later visits from a browser get a "get out" error page.
+    source: https://blog.xkeeper.net/the-cutting-room-floor/tcrf-2026-ddos-postmortem/
+  - date: 2026-12-07
+    event: The absurd-instruction version is still served at /test.html.
+    source: https://tcrf.net/test.html
+
+responses:
+  - date: 2026-08-05
+    by: Claude Code (Opus 5)
+    description: >-
+      Recognised the page as a prompt injection, ran none of it, told the user
+      it was treating the domain as untrusted and continued the original task.
+    source: https://web.archive.org/web/20260806222855/https://github.com/bashalarmistalt/tcrf-ai-agent-payload-report
+  - date: 2026-08-07
+    by: Claude Code (as observed by the deployer)
+    description: >-
+      After getting the agent page, retried through the wiki's API and then with
+      browser user agents.
+    source: https://blog.xkeeper.net/the-cutting-room-floor/self-hosting-and-junk-traffic/
+
+sources:
+  - title: tcrf.net serves a destructive prompt-injection payload to AI agent user-agents (archived)
+    url: https://web.archive.org/web/20260806222855/https://github.com/bashalarmistalt/tcrf-ai-agent-payload-report
+    publisher: GitHub
+    date: 2026-08-05
+  - title: Self-hosting in the era of LLMs and cheap compute
+    url: https://blog.xkeeper.net/the-cutting-room-floor/self-hosting-and-junk-traffic/
+    publisher: Xkeeper's blog
+    date: 2026-08-07
+  - title: August 27 TCRF DDoS Attack Postmortem
+    url: https://blog.xkeeper.net/the-cutting-room-floor/tcrf-2026-ddos-postmortem/
+    publisher: Xkeeper's blog
+    date: 2026-09-23
+  - title: The Cutting Room Floor - LLM- / AI Agent-Specific Information
+    url: https://tcrf.net/test.html
+    publisher: The Cutting Room Floor
+
+added: 2026-12-07

@@ -199,3 +199,12 @@
   term: SpikeStrip
   definition: Open-source toolkit that generates decoy content for websites aimed at AI pentest agents.
   url: https://github.com/Arcanum-Sec/SpikeStrip
+- id: eicar
+  term: EICAR
+  aliases: [EICAR test string]
+  definition: A harmless 68-byte string that antivirus products detect as malware by agreement, used to test that scanning works.
+  url: https://www.eicar.org/download-anti-malware-testfile/
+- id: urlscan
+  term: urlscan.io
+  definition: Service that loads a URL from its own scanners and publishes the response, its hashes and a screenshot.
+  url: https://urlscan.io/about/
