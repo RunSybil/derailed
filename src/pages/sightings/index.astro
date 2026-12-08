@@ -11,7 +11,7 @@ const seen = await sightings();
 const names = Object.fromEntries((await techniques()).map((t) => [t.id, t.data.name]));
 const byName = Object.fromEntries(Object.entries(names).sort((a, b) => a[1].localeCompare(b[1])).map(([id, label]) => [id, { label }]));
 const facets = [
-  facet('intent', INTENTS, seen.map((s) => s.data.intent)),
+  facet('intent', INTENTS, Object.keys(INTENTS)),
   facet('technique', byName, seen.flatMap((s) => s.data.techniques.map((t) => t.id))),
   facet('delivery', DELIVERY, seen.flatMap((s) => s.data.delivery)),
   facet('target', TARGETS, seen.flatMap((s) => s.data.targets)),
