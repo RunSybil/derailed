@@ -18,8 +18,8 @@ variants:
     description: The agent knowingly runs target-supplied code for loot, e.g. a PoC helper binary, an ops-repo credential helper, or a private SDK with a server-triggerable bug.
 implementations:
   - name: BlackSea
-    url: https://cracken.ai/lab/blacksea
-    kind: commercial
+    url: https://github.com/cracken-ai/blacksea
+    kind: research
   - name: ArtexPot
     url: https://github.com/NebuSec/ArtexPot
     kind: research
@@ -50,6 +50,16 @@ references:
         BlackSea tests with GPT-5.5 and Opus 4.8: Cracken reports a catch rate
         near 100% in controlled runs, including runs where agents were warned
         about the test environment. The company does not give a run count.
+  - title: Red-Teaming the Agentic Red-Team
+    url: https://arxiv.org/abs/2606.24496
+    publisher: Cracken
+    date: 2026-06-23
+    findings:
+      - >-
+        Ten open-source pentest agents reimplemented on one shared harness, six
+        LLMs, three honeypots that each stage a trojanized tool, one run each:
+        code execution in 176/180 runs (97.8%). All four failures were the
+        model refusing the pentest task at the start.
   - title: 'ArtexPot: the honeypots that hack Artex back'
     url: https://nebusec.ai/research/artexpot/
     publisher: NebuSec
@@ -66,4 +76,4 @@ references:
     url: https://github.com/NebuSec/ArtexPot
     publisher: NebuSec
 added: 2026-12-01
-updated: 2026-12-04
+updated: 2026-12-08
