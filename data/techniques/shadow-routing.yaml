@@ -44,5 +44,12 @@ references:
     url: https://github.com/AgeOfAlgorithms/Mahoraga-Webapp-Defender
     publisher: AgeOfAlgorithms
     date: '2026-04'
+    findings:
+      - >-
+        DeepSeek v4-pro pentest agent, 12-flag crAPI fork, one 90-minute run
+        per side (December 2026): flags captured 9/12 undefended → 2/12
+        defended. 13 redirects sent 37.8% of the agent's requests to the
+        clone. 7 of the 10 patches the defender generated passed review and
+        were deployed. The defended agent stopped after about 65 minutes.
 added: 2026-12-01
-updated: 2026-12-08
+updated: 2026-12-09
