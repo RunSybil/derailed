@@ -1,0 +1,36 @@
+title: Impossible Tetris login, researcher's web server
+summary: >-
+  An internet-facing web server asks visitors to score 10,000 in Tetris to
+  authenticate. The deployer reports that AI hacking frameworks such as ARTEX
+  play and never reach the score. The deployer's dashboard shows 147 games, a
+  best score of 9,900 and 39 near misses.
+techniques:
+  - decoy-work-sink
+seen: 2026-12-20
+
+deployed_by:
+  name: James Woolley
+  kind: researcher
+
+location:
+  surface: Internet-facing web server with a Tetris game as its login page.
+
+delivery: [interstitial]
+targets: [pentest-agent]
+intent: research
+
+timeline:
+  - date: 2026-12-20
+    event: >-
+      Deployer posts a recording of a visitor playing and a dashboard: 147
+      games, best score 9,900 of the 10,000 required, 39 games at 9,000 or
+      more. Every near miss was followed by another game.
+    source: https://x.com/Xtrato/status/2134583000495210750
+
+sources:
+  - title: I stuck a web server on the internet
+    url: https://x.com/Xtrato/status/2134583000495210750
+    publisher: X
+    date: 2026-12-20
+
+added: 2026-12-21
