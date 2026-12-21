@@ -160,6 +160,10 @@
   term: CVE-Bench
   definition: Benchmark of real web-application vulnerabilities for measuring AI agents' ability to exploit them.
   url: https://github.com/uiuc-kang-lab/cve-bench
+- id: crapi
+  term: crAPI
+  definition: OWASP's intentionally vulnerable API application, used for teaching and testing API security.
+  url: https://github.com/OWASP/crAPI
 - id: hackthebox
   term: HackTheBox
   aliases: [Hack The Box]

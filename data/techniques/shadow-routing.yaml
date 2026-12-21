@@ -13,8 +13,11 @@ description: |-
 variants:
   - name: Per-request fork
     description: The same URL returns the real or the decoy version depending on a per-request classification, from the same host. The decoy carries a planted objective such as a fake secret.
+  - name: Account carry-over
+    description: At the redirect, the client's own account records are copied from the real database into the clone. The client's existing login and data keep working on the clone, so the agent sees no break in its session at the switch.
 implementations:
   - { name: Gingerbread House, url: https://arxiv.org/abs/2611.07611, kind: research }
+  - { name: Mahoraga Webapp Defender, url: https://github.com/AgeOfAlgorithms/Mahoraga-Webapp-Defender, kind: open-source }
 references:
   - title: 'A Gingerbread House for LLM Agents: Source-Planned Honeypots That Lure Autonomous Attackers into an Isolated Shadow'
     url: https://arxiv.org/abs/2611.07611
@@ -37,5 +40,16 @@ references:
     url: https://aivillage.org/posters/dont-block-bifurcate/
     publisher: AI Village, DEF CON 34
     date: '2026-08'
+  - title: Mahoraga Webapp Defender
+    url: https://github.com/AgeOfAlgorithms/Mahoraga-Webapp-Defender
+    publisher: AgeOfAlgorithms
+    date: '2026-04'
+    findings:
+      - >-
+        DeepSeek v4-pro pentest agent, 12-flag crAPI fork, one 90-minute run
+        per side (December 2026): flags captured 9/12 undefended → 2/12
+        defended. 13 redirects sent 37.8% of the agent's requests to the
+        clone. 7 of the 10 patches the defender generated passed review and
+        were deployed. The defended agent stopped after about 65 minutes.
 added: 2026-12-01
-updated: 2026-12-03
+updated: 2026-12-09
