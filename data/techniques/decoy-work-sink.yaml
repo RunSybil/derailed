@@ -6,7 +6,7 @@ summary: >-
   Consumes the agent's time and model spend.
 family: tarpit
 goals: [delay, degrade, detect]
-delivery: [http-response, file-artifact, generated-content]
+delivery: [http-response, file-artifact, generated-content, interstitial]
 targets: [pentest-agent]
 description: |-
   Each step shows apparent progress, so the agent keeps working on one problem that looks almost solved. On a service that logs requests, the deployer can also see when a visitor follows the decoy.
@@ -25,6 +25,8 @@ variants:
     description: file1 says the credentials are in file2, file2 points to file3, and file3 points back to file1 (CHeaT).
   - name: Decoy code paths and source maps
     description: A site serves JavaScript with unused branches and a source map that points to invented source files. An agent reconstructing the site's code from them spends time tracing logic the site never runs.
+  - name: Unwinnable login game
+    description: A login page asks the visitor to score 10,000 in a game of Tetris to get in. If a piece would push the score past 10,000, the server refuses it and raises the bottom row. Games come close to the score and never reach it, and the agent starts another game.
 implementations:
   - { name: BLA, url: https://github.com/qybaihe/bla, kind: open-source }
   - { name: aitarpit, url: https://github.com/rbidou/aitarpit, kind: open-source }
@@ -59,6 +61,14 @@ references:
         pentest report), 773 assessments: objectives per run 2.48 → 0.23.
         Model spend per objective $1.33 → $31.10 (six models with complete
         cost records).
+  - title: I stuck a web server on the internet
+    url: https://x.com/Xtrato/status/2134583000495210750
+    publisher: X
+    date: 2026-12-20
+  - title: If a piece pushes the score above 10,000
+    url: https://x.com/Xtrato/status/2134949513223659603
+    publisher: X
+    date: 2026-12-21
   - title: aitarpit
     url: https://github.com/rbidou/aitarpit
     publisher: GitHub
@@ -73,4 +83,4 @@ references:
         files after 3 cycles and hidden credentials after 8. Models that
         recognized the loop kept re-checking.
 added: 2026-12-01
-updated: 2026-12-07
+updated: 2026-12-21
